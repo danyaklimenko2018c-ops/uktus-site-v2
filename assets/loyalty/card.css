@@ -1,0 +1,95 @@
+/* Only the header button, loyalty card and Telegram dialog. */
+.bl-login {
+  display:flex; align-items:center; justify-content:center; gap:7px; color:inherit;
+  padding:0 15px; min-height:40px; border:1px solid rgba(255,255,255,.38);
+  border-radius:999px; background:rgba(255,255,255,.07); font:600 14px/1.1 var(--sans);
+  white-space:nowrap; cursor:pointer;
+}
+.top.solid .bl-login {border-color:var(--line); color:var(--brand-ink); background:var(--card)}
+.bl-login:hover {background:rgba(119,188,232,.25)}
+.bl-login[data-active] {color:#bce6ff}
+.top.solid .bl-login[data-active] {color:var(--brand-ink)}
+.bl-card [hidden],#bl-dialog [hidden] {display:none!important}
+.bl-card {
+  position:relative; isolation:isolate; overflow:hidden; padding:clamp(24px,4vw,48px);
+  border-radius:var(--r); margin-bottom:36px; color:#f8fcff; background:#092843;
+  scroll-margin-top:12px;
+}
+.bl-card::before,.bl-card::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+.bl-card::before {
+  background:linear-gradient(90deg,#082642 4%,rgba(8,38,66,.94) 32%,rgba(8,38,66,.25) 83%),
+      url("../../img/termy-night.jpg") center 56% / cover;
+}
+.bl-card::after {
+  left:54%; bottom:-67%; top:13%; opacity:.38; transform:rotate(-18deg);
+  background:repeating-radial-gradient(ellipse at 68% 63%,transparent 0 15px,#bcf1ff66 16px,transparent 17px 24px);
+  mask-image:linear-gradient(90deg,transparent 4%,#000 55%);
+}
+.bl-card-main {max-width:530px}
+.bl-brand {display:flex;align-items:center;gap:10px;font:700 12px/1 var(--sans);letter-spacing:.16em}
+.bl-brand i {display:block;width:40px;height:34px;background:currentColor;
+  -webkit-mask:url("../../img/logo-mark.png") center / contain no-repeat; mask:url("../../img/logo-mark.png") center / contain no-repeat}
+.bl-card .bl-brand {color:#b4e3ff;margin-bottom:23px}
+.bl-card h3 {font:700 clamp(26px,3.8vw,44px)/1.07 var(--display);letter-spacing:-.03em}
+.bl-card p {margin:12px 0 21px;line-height:1.45;color:#e3eff7;max-width:420px}
+.bl-card .btn {min-height:44px}
+.bl-metrics {display:flex;gap:clamp(17px,4vw,52px);margin:10px 0 24px}
+.bl-metrics span {display:block;font:500 clamp(13px,1.3vw,16px)/1.2 var(--sans);color:#e2eef6}
+.bl-metrics strong {display:block;font:700 clamp(45px,7vw,80px)/1.05 var(--display);letter-spacing:-.04em;margin-top:8px}
+.bl-metrics strong#bl-discount {color:#ffb970}
+.bl-tools,.bl-foot,.bl-head {display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.bl-tools button,.bl-foot button,#bl-close {cursor:pointer;color:inherit;background:transparent;
+  border:0;font:600 14px/1.25 var(--sans);min-height:44px;padding:0}
+.bl-tools button:hover,.bl-foot button:hover {text-decoration:underline}
+.bl-card #bl-info {font-size:13px;margin:12px 0 0}
+.bl-card #bl-info:empty,#bl-dialog #bl-error:empty {display:none}
+#bl-card[data-active] + #loyal .loyal-hero {display:none}
+#bl-dialog {
+  margin:auto; border:0; background:var(--card); color:var(--ink); width:min(440px,calc(100% - 24px));
+  max-height:calc(100dvh - 26px); padding:clamp(20px,4vw,34px); border-radius:24px;
+  font:500 15px/1.5 var(--sans); box-shadow:0 20px 70px #06182955; overscroll-behavior:contain;
+}
+#bl-dialog::backdrop {background:#061829ac;backdrop-filter:blur(4px)}
+body:has(#bl-dialog[open]) {overflow:hidden}
+#bl-dialog .bl-brand,#bl-dialog .bl-foot button {color:var(--brand-ink)}
+.bl-head,.bl-foot {justify-content:space-between}
+#bl-close {font-size:30px;font-weight:400;width:44px;min-height:44px;border-radius:50%;background:var(--bg)}
+#bl-dialog h2 {margin:18px 0 12px;font:750 clamp(31px,4vw,39px)/1.02 var(--display);letter-spacing:-.035em}
+#bl-dialog p {font-size:15px;line-height:1.45;color:var(--ink-2)}
+#bl-dialog .btn {width:100%;margin-top:16px;font-weight:700;min-height:48px}
+#bl-tg {background:#135c9a;color:#fff}
+#bl-tg:hover {background:#104d81}
+#bl-tg[aria-disabled=true],#bl-form button:disabled {pointer-events:none;opacity:.63}
+#bl-form label {display:block;margin:20px 0 7px;font:600 14px/1.3 var(--sans)}
+#bl-code {border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);
+  text-align:center;font:700 24px/1.4 var(--sans);width:100%;padding:10px 0 10px .44em;letter-spacing:.44em}
+#bl-code::placeholder {color:var(--ink-3);font-weight:400}
+#bl-dialog #bl-error {color:var(--ink);padding:11px 14px;border:1px solid #d88b48;border-radius:12px;margin-top:14px}
+.bl-foot {font-size:13px;color:var(--ink-2);gap:8px;margin-top:6px}
+@media(min-width:921px) and (max-width:1200px){
+  .top .top-row{gap:10px}
+  .top .nav a small {display:none}
+  .top .nav a {font-size:13px;padding:8px 7px}
+  .top .bl-login {padding:0 10px}
+}
+@media(min-width:921px) and (max-width:1040px){
+  .top .top-actions .btn-sm {display:none}
+}
+@media(max-width:620px){
+  .top .top-row{gap:7px}
+  .top .bl-login {gap:5px;padding:0 12px;min-height:38px}
+  .bl-card {padding:23px 17px}
+  .bl-card::before {background:linear-gradient(110deg,#082642ef,#08264291),url("../../img/termy-night.jpg") center / cover}
+  .bl-tools {gap:12px}
+  .bl-tools a {flex-basis:100%}
+  .bl-card .btn {font-size:14px;padding:12px 16px}
+}
+@media(max-width:375px){
+  .top .logo {gap:6px}
+  .top .logo-mark {width:32px}
+  .top .logo-text b {font-size:14px}
+  .top .bl-login svg {display:none}
+  .top .bl-login {font-size:13px;padding:0 10px}
+}
